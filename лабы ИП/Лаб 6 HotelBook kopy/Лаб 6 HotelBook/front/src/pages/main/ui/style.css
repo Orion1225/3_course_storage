@@ -1,0 +1,277 @@
+.hotelbook-page {
+  width: 100%;
+}
+
+/* Голубой блок с поиском */
+.hb-hero {
+  padding: 48px 0 56px;
+  background: var(--hb-hero);
+}
+
+.hb-hero h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.hb-hero p {
+  margin-bottom: 28px;
+  color: var(--hb-muted);
+  font-size: 1.0625rem;
+}
+
+.hb-search {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr auto;
+  align-items: stretch;
+  gap: 1px;
+  overflow: hidden;
+  background: var(--hb-border);
+  border: 1px solid var(--hb-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+}
+
+.hb-search-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  margin: 0;
+  padding: 12px 18px;
+  background: #fff;
+}
+
+.hb-search-field span {
+  color: var(--hb-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.hb-search-field input,
+.hb-search-field select {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hb-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.hb-search-field:focus-within {
+  background: #f8faff;
+}
+
+.hb-search-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.hb-search-button {
+  min-width: 96px;
+  min-height: 44px;
+}
+
+/* Разделы */
+.hb-main-content {
+  padding-top: 36px;
+  padding-bottom: 56px;
+}
+
+.hb-section {
+  margin-bottom: 40px;
+}
+
+.hb-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.hb-section-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.hb-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hb-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.hb-link-button:hover {
+  text-decoration: underline;
+}
+
+/* Популярные города */
+.hb-cities {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.hb-city {
+  display: flex;
+  height: 112px;
+  align-items: flex-end;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.hb-city:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.25);
+}
+
+.hb-city:nth-child(2) {
+  background: linear-gradient(135deg, #0ea5e9 0%, #1e40af 100%);
+}
+
+.hb-city:nth-child(3) {
+  background: linear-gradient(135deg, #6366f1 0%, #312e81 100%);
+}
+
+.hb-city:nth-child(4) {
+  background: linear-gradient(135deg, #14b8a6 0%, #134e4a 100%);
+}
+
+.hb-city {
+  padding: 14px;
+}
+
+/* Карточки отелей */
+.hb-hotels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.hb-hotel-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius);
+  background: #fff;
+  box-shadow: var(--hb-shadow);
+  color: var(--hb-text);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.hb-hotel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+  color: var(--hb-text);
+}
+
+.hb-hotel-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+.hb-hotel-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 16px 16px;
+}
+
+.hb-hotel-body h3 {
+  margin-bottom: 4px;
+  font-size: 1.0625rem;
+}
+
+.hb-hotel-address {
+  color: var(--hb-muted);
+  font-size: 0.8125rem;
+}
+
+.hb-hotel-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.hb-hotel-rating {
+  color: var(--hb-warning);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hb-hotel-more {
+  color: var(--hb-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.hotels-loading {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.hotels-loading p {
+  margin: 0;
+  color: var(--hb-muted);
+}
+
+@media (max-width: 991px) {
+  .hb-search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hb-search-city,
+  .hb-search-actions {
+    grid-column: 1 / -1;
+  }
+
+  .hb-cities {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hb-hotels {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 575px) {
+  .hb-hero {
+    padding: 32px 0 36px;
+  }
+
+  .hb-search {
+    grid-template-columns: 1fr;
+  }
+
+  .hb-hotels {
+    grid-template-columns: 1fr;
+  }
+}

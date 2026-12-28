@@ -1,0 +1,86 @@
+databaseChangeLog:
+    - changeSet:
+          id: create-sequence-file-storage
+          author: user
+          changes:
+              - createSequence:
+                    sequenceName: file_storage_seq
+                    startValue: 1
+                    incrementBy: 50
+                    minValue: 1
+                    cycle: false
+                    dataType: bigint
+    - changeSet:
+          id: create-table-file-storage
+          author: user
+          changes:
+              - createTable:
+                    tableName: file_storage
+                    columns:
+                        - column:
+                              name: id
+                              type: bigint
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                                  primaryKeyName: pk_file_storage
+                        - column:
+                              name: name
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: path
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: type
+                              type: varchar(100)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: size
+                              type: bigint
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: created_at
+                              type: timestamp
+                              defaultValueComputed: CURRENT_TIMESTAMP
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: linked
+                              type: boolean
+                              defaultValueBoolean: false
+                              constraints:
+                                  nullable: false
+    - changeSet:
+          id: add-hotel-room-image-file
+          author: user
+          changes:
+              - addColumn:
+                    tableName: hotel
+                    columns:
+                        - column:
+                              name: image_id
+                              type: bigint
+                              constraints:
+                                  nullable: true
+                                  unique: true
+                                  uniqueConstraintName: uq_hotel_image
+                                  foreignKeyName: fk_hotel_image
+                                  references: file_storage(id)
+              - addColumn:
+                    tableName: room
+                    columns:
+                        - column:
+                              name: image_id
+                              type: bigint
+                              constraints:
+                                  nullable: true
+                                  unique: true
+                                  uniqueConstraintName: uq_room_image
+                                  foreignKeyName: fk_room_image
+                                  references: file_storage(id)

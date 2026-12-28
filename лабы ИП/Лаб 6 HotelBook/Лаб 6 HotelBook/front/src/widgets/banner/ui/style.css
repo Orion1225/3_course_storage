@@ -1,0 +1,24 @@
+.hotelbook-banner .carousel-caption {
+    color: #fff;
+    background-color: rgba(25, 39, 58, 0.85);
+    border-radius: 12px;
+}
+
+.hotelbook-banner .carousel-caption h5 {
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.hotelbook-banner .carousel-control-next,
+.hotelbook-banner .carousel-control-prev {
+    filter: none;
+}
+
+.hotelbook-banner .carousel-indicators {
+    margin-bottom: 12px;
+}
+
+.hotelbook-banner .carousel-indicators button {
+    width: 28px;
+    height: 4px;
+    border-radius: 4px;
+}

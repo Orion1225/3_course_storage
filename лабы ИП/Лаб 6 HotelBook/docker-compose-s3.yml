@@ -1,0 +1,49 @@
+name: hotelbook
+
+# S3-совместимое хранилище Garage для профиля s3.
+# Ключи доступа и имя бакета должны совпадать с application-s3.yml (или переменными S3_*).
+services:
+    garage-node:
+        image: dxflrs/garage:v2.3.0
+        command: /garage server --single-node --default-bucket
+        environment:
+            - GARAGE_DEFAULT_ACCESS_KEY=${S3_ACCESS_KEY:-GKe4f1c3a8b5d7926a0c1b3e57d9f20a1c}
+            - GARAGE_DEFAULT_SECRET_KEY=${S3_SECRET_KEY:-7b2d9f4e8a1c5036d8e7f2a94b6c1d03e5a8f7b9c2d4e6a1b3c5d7e9f0a2b4c6}
+            - GARAGE_DEFAULT_BUCKET=${S3_BUCKET:-hotelbook-files}
+        networks:
+            - hotelbook-network
+        ports:
+            - "3900:3900"
+            - "3901:3901"
+            - "3902:3902"
+            - "3903:3903"
+        volumes:
+            - s3-data:/var/lib/garage
+            - ./config/garage.toml:/etc/garage.toml:ro
+        healthcheck:
+            test: ["CMD", "/garage", "--config", "/etc/garage.toml", "status"]
+            interval: 30s
+            timeout: 10s
+            retries: 3
+
+    # веб-интерфейс для просмотра бакетов: http://localhost:3909
+    garage-webui-node:
+        image: khairul169/garage-webui:1.1.0
+        restart: unless-stopped
+        environment:
+            - API_BASE_URL=http://garage-node:3903
+            - S3_ENDPOINT_URL=http://garage-node:3900
+        volumes:
+            - ./config/garage.toml:/etc/garage.toml:ro
+        networks:
+            - hotelbook-network
+        ports:
+            - "3909:3909"
+        depends_on:
+            - garage-node
+
+volumes:
+    s3-data:
+
+networks:
+    hotelbook-network:

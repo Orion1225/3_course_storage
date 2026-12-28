@@ -1,0 +1,37 @@
+spring:
+    main:
+        banner-mode: off
+    application:
+        name: demo-server
+    datasource:
+        url: jdbc:h2:file:./data
+        username: sa
+        password: sa
+        driver-class-name: org.h2.Driver
+    jpa:
+        open-in-view: false
+        hibernate:
+            ddl-auto: update
+        properties:
+            hibernate:
+                format-sql: true
+        show-sql: true
+    h2:
+        console:
+            enabled: true
+
+# Заполнение БД начальными данными при запуске приложения (в тестах отключено)
+app:
+    seed-data: true
+
+# Available levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL, OFF
+logging:
+    level:
+        ru.ulstu.is.server.*: DEBUG
+
+springdoc:
+    open-api:
+        info:
+            title: Demo Server API
+            description: Demo Server API Description
+            version: 1.0.0

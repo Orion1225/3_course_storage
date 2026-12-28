@@ -1,0 +1,156 @@
+package ru.ulstu.is.server.service;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+
+import ru.ulstu.is.server.api.hotel.HotelRq;
+import ru.ulstu.is.server.api.hotel.HotelRs;
+import ru.ulstu.is.server.api.room.RoomRq;
+import ru.ulstu.is.server.error.NotFoundException;
+
+@SpringBootTest
+@Transactional
+class HotelServiceTest {
+    @Autowired
+    private HotelService service;
+    @Autowired
+    private RoomService roomService;
+
+    private HotelRq hotelRq(String name) {
+        return new HotelRq(name, "Невский проспект, 1", "Санкт-Петербург", 4.5, "Описание", "hotel.jpg");
+    }
+
+    private void createRoom(Long hotelId, double price, int capacity, boolean available) {
+        roomService.create(new RoomRq(hotelId, "Номер", capacity, price, available, available ? 1 : 0, null));
+    }
+
+    @Test
+    void getAllTest() {
+        assertEquals(0, service.getAll().size());
+        service.create(hotelRq("A"));
+        service.create(hotelRq("B"));
+        assertEquals(2, service.getAll().size());
+    }
+
+    @Test
+    void getTest() {
+        final HotelRs created = service.create(hotelRq("Grand"));
+        final HotelRs found = service.get(created.id());
+        assertEquals(created.id(), found.id());
+        assertEquals("Grand", found.name());
+        assertEquals("Санкт-Петербург", found.city());
+    }
+
+    @Test
+    void getNotFoundTest() {
+        assertThrows(NotFoundException.class, () -> service.get(0L));
+    }
+
+    @Test
+    void createTest() {
+        final HotelRs created = service.create(hotelRq("Grand"));
+        assertNotNull(created.id());
+        assertEquals("Grand", created.name());
+        assertEquals(4.5, created.rating());
+        assertEquals(1, service.getAll().size());
+    }
+
+    @Test
+    void updateTest() {
+        final HotelRs created = service.create(hotelRq("Old"));
+        final HotelRs updated = service.update(created.id(), hotelRq("New"));
+        assertEquals(created.id(), updated.id());
+        assertEquals("New", updated.name());
+        assertNotEquals(created.name(), service.get(created.id()).name());
+        assertEquals(1, service.getAll().size());
+    }
+
+    @Test
+    void updateNotFoundTest() {
+        assertThrows(NotFoundException.class, () -> service.update(0L, hotelRq("X")));
+    }
+
+    @Test
+    void deleteTest() {
+        final HotelRs first = service.create(hotelRq("A"));
+        service.create(hotelRq("B"));
+        final HotelRs deleted = service.delete(first.id());
+        assertEquals(first.id(), deleted.id());
+        assertEquals(1, service.getAll().size());
+        assertThrows(NotFoundException.class, () -> service.get(first.id()));
+    }
+
+    @Test
+    void deleteRemovesRoomsTest() {
+        final HotelRs hotel = service.create(hotelRq("A"));
+        createRoom(hotel.id(), 3000.0, 2, true);
+        assertEquals(1, roomService.getAll().size());
+        service.delete(hotel.id());
+        assertEquals(0, roomService.getAll().size());
+    }
+
+    @Test
+    void deleteNotFoundTest() {
+        assertThrows(NotFoundException.class, () -> service.delete(0L));
+    }
+
+    @Test
+    void getAllHotelsRoomStatsTest() {
+        final HotelRs first = service.create(hotelRq("A"));
+        final HotelRs second = service.create(hotelRq("B"));
+        service.create(hotelRq("C")); // без номеров: в отчёт не попадает
+
+        createRoom(first.id(), 3000.0, 1, true);
+        createRoom(first.id(), 5000.0, 2, true);
+        createRoom(first.id(), 9000.0, 4, false); // недоступный номер не учитывается
+        createRoom(second.id(), 7000.0, 4, true);
+
+        final var stats = service.getAllHotelsRoomStats(1);
+        assertEquals(2, stats.size());
+        assertEquals(first.id(), stats.get(0).hotel().id());
+        assertEquals(2L, stats.get(0).roomsCount());
+        assertEquals(4000.0, stats.get(0).avgPrice());
+        assertEquals(3000.0, stats.get(0).minPrice());
+        assertEquals(5000.0, stats.get(0).maxPrice());
+
+        // фильтр по вместимости: остаются только номера на 4 человека
+        final var big = service.getAllHotelsRoomStats(4);
+        assertEquals(1, big.size());
+        assertEquals(second.id(), big.get(0).hotel().id());
+        assertEquals(7000.0, big.get(0).avgPrice());
+    }
+
+    @Test
+    void getHotelRoomStatsTest() {
+        final HotelRs hotel = service.create(hotelRq("A"));
+        createRoom(hotel.id(), 3000.0, 1, true);
+        createRoom(hotel.id(), 5000.0, 2, true);
+
+        final var stats = service.getHotelRoomStats(hotel.id());
+        assertEquals(hotel.id(), stats.hotel().id());
+        assertEquals(2L, stats.roomsCount());
+        assertEquals(4000.0, stats.avgPrice());
+        assertEquals(3000.0, stats.minPrice());
+        assertEquals(5000.0, stats.maxPrice());
+    }
+
+    @Test
+    void getHotelRoomStatsWithoutRoomsTest() {
+        final HotelRs hotel = service.create(hotelRq("A"));
+        final var stats = service.getHotelRoomStats(hotel.id());
+        assertEquals(0L, stats.roomsCount());
+        assertEquals(0.0, stats.avgPrice());
+    }
+
+    @Test
+    void getHotelRoomStatsNotFoundTest() {
+        assertThrows(NotFoundException.class, () -> service.getHotelRoomStats(0L));
+    }
+}

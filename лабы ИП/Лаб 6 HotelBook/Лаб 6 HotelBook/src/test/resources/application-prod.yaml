@@ -1,0 +1,8 @@
+# Тесты, профиль prod: отдельная БД hotelbook_test в PostgreSQL (docker-compose-db.yml),
+# чтобы create-drop не затронул рабочую БД hotelbook
+spring:
+    datasource:
+        url: jdbc:postgresql://127.0.0.1:5432/hotelbook_test
+        username: postgres
+        password: postgres
+        driver-class-name: org.postgresql.Driver

@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Server (dev)",
+            "request": "launch",
+            "mainClass": "ru.ulstu.is.server.ServerApplication"
+        },
+        {
+            "type": "java",
+            "name": "Server (dev, populate)",
+            "request": "launch",
+            "mainClass": "ru.ulstu.is.server.ServerApplication",
+            "args": "--populate=10000"
+        },
+        {
+            "type": "java",
+            "name": "Server (prod)",
+            "request": "launch",
+            "mainClass": "ru.ulstu.is.server.ServerApplication",
+            "vmArgs": "-Dspring.profiles.active=prod"
+        }
+    ]
+}

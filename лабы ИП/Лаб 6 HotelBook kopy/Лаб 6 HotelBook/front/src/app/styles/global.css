@@ -1,0 +1,351 @@
+/* Дизайн-система HotelBook (по макету Figma) */
+:root {
+  --hb-text: #111827;
+  --hb-text-2: #374151;
+  --hb-muted: #6b7280;
+  --hb-faint: #9ca3af;
+  --hb-border: #e5e7eb;
+  --hb-bg: #f5f7fa;
+  --hb-surface: #ffffff;
+  --hb-primary: #2563eb;
+  --hb-primary-dark: #1d4ed8;
+  --hb-primary-soft: #dbeafe;
+  --hb-hero: #eaf1ff;
+  --hb-dark: #111827;
+  --hb-footer: #374151;
+  --hb-success: #16a34a;
+  --hb-success-soft: #dcfce7;
+  --hb-danger: #dc2626;
+  --hb-danger-soft: #fee2e2;
+  --hb-warning: #d97706;
+  --hb-warning-soft: #fef3c7;
+  --hb-radius: 12px;
+  --hb-shadow:
+    0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.04);
+
+  --bs-body-font-family:
+    Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --bs-body-color: var(--hb-text);
+  --bs-body-bg: var(--hb-bg);
+  --bs-primary: #2563eb;
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-link-color: #2563eb;
+  --bs-link-color-rgb: 37, 99, 235;
+  --bs-link-hover-color: #1d4ed8;
+  --bs-border-color: var(--hb-border);
+  --bs-border-radius: 8px;
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  background: var(--hb-bg);
+  color: var(--hb-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.row,
+form {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--hb-text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+}
+
+a {
+  text-decoration: none;
+}
+
+.bi {
+  vertical-align: -0.125em;
+}
+
+/* Контейнер страниц */
+.hb-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hb-page {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+}
+
+.btn-sm {
+  font-size: 0.8125rem;
+  padding: 0.3rem 0.75rem;
+}
+
+.btn-primary {
+  --bs-btn-bg: #2563eb;
+  --bs-btn-border-color: #2563eb;
+  --bs-btn-hover-bg: #1d4ed8;
+  --bs-btn-hover-border-color: #1d4ed8;
+  --bs-btn-active-bg: #1e40af;
+  --bs-btn-active-border-color: #1e40af;
+  --bs-btn-disabled-bg: #2563eb;
+  --bs-btn-disabled-border-color: #2563eb;
+  --bs-btn-focus-shadow-rgb: 37, 99, 235;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #2563eb;
+  --bs-btn-border-color: #2563eb;
+  --bs-btn-hover-bg: #2563eb;
+  --bs-btn-hover-border-color: #2563eb;
+  --bs-btn-active-bg: #1d4ed8;
+  --bs-btn-active-border-color: #1d4ed8;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: #374151;
+  --bs-btn-border-color: #d1d5db;
+  --bs-btn-hover-bg: #f3f4f6;
+  --bs-btn-hover-color: #111827;
+  --bs-btn-hover-border-color: #d1d5db;
+  --bs-btn-active-bg: #e5e7eb;
+  --bs-btn-active-color: #111827;
+  --bs-btn-active-border-color: #d1d5db;
+}
+
+.btn-secondary {
+  --bs-btn-bg: #6b7280;
+  --bs-btn-border-color: #6b7280;
+  --bs-btn-hover-bg: #4b5563;
+  --bs-btn-hover-border-color: #4b5563;
+  --bs-btn-active-bg: #374151;
+  --bs-btn-active-border-color: #374151;
+}
+
+.btn-danger {
+  --bs-btn-bg: #dc2626;
+  --bs-btn-border-color: #dc2626;
+  --bs-btn-hover-bg: #b91c1c;
+  --bs-btn-hover-border-color: #b91c1c;
+  --bs-btn-active-bg: #991b1b;
+  --bs-btn-active-border-color: #991b1b;
+}
+
+/* Кнопки действий в таблицах («Изменить» / «Удалить») выглядят как ссылки */
+.table .btn-warning,
+.table .btn-danger,
+.table .btn-info,
+.table .btn-outline-primary {
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: transparent;
+  --bs-btn-active-border-color: transparent;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--hb-primary);
+}
+
+.table .btn-danger {
+  color: var(--hb-danger);
+}
+
+.table .btn:hover {
+  text-decoration: underline;
+  background: transparent;
+}
+
+.table .btn-warning:hover,
+.table .btn-info:hover,
+.table .btn-outline-primary:hover {
+  color: var(--hb-primary-dark);
+}
+
+.table .btn-danger:hover {
+  color: #b91c1c;
+}
+
+/* ---------- Формы ---------- */
+.form-label {
+  margin-bottom: 0.25rem;
+  color: var(--hb-text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  min-height: 40px;
+  border-color: var(--hb-border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--hb-primary);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+.form-check-input:checked {
+  background-color: var(--hb-primary);
+  border-color: var(--hb-primary);
+}
+
+/* ---------- Таблицы (карточка с лёгким заголовком) ---------- */
+.table-responsive {
+  background: var(--hb-surface);
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius);
+  box-shadow: var(--hb-shadow);
+}
+
+.table {
+  --bs-table-bg: transparent;
+  margin-bottom: 0;
+  font-size: 0.8125rem;
+  vertical-align: middle;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.75rem 1rem;
+  border-width: 0 0 1px;
+  border-color: var(--hb-border);
+}
+
+.table > thead > tr > th {
+  border-bottom: 1px solid var(--hb-border);
+  background: var(--hb-surface);
+  color: var(--hb-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.table > tbody > tr:last-child > td {
+  border-bottom: 0;
+}
+
+.table > tbody > tr:hover > td {
+  background: #f9fafb;
+}
+
+.table td:has(> .btn) {
+  white-space: nowrap;
+}
+
+/* ---------- Пагинация ---------- */
+.pagination {
+  gap: 4px;
+  margin: 20px 0 0;
+}
+
+.page-link {
+  min-width: 32px;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--hb-border);
+  border-radius: 8px !important;
+  background: var(--hb-surface);
+  color: var(--hb-text-2);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.page-link:hover {
+  background: #f3f4f6;
+  color: var(--hb-text);
+}
+
+.page-item.active .page-link {
+  border-color: var(--hb-primary);
+  background: var(--hb-primary);
+  color: #fff;
+}
+
+.page-item.disabled .page-link {
+  color: var(--hb-faint);
+  background: var(--hb-surface);
+}
+
+/* ---------- Бейджи (статусы) ---------- */
+.badge {
+  padding: 0.35em 0.7em;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.badge.bg-success {
+  background: var(--hb-success-soft) !important;
+  color: var(--hb-success) !important;
+}
+
+.badge.bg-secondary {
+  background: #f3f4f6 !important;
+  color: var(--hb-text-2) !important;
+}
+
+.badge.bg-danger {
+  background: var(--hb-danger-soft) !important;
+  color: var(--hb-danger) !important;
+}
+
+.badge.bg-warning {
+  background: var(--hb-warning-soft) !important;
+  color: var(--hb-warning) !important;
+}
+
+/* ---------- Карточки, окна, уведомления ---------- */
+.card {
+  border-color: var(--hb-border);
+  border-radius: var(--hb-radius);
+}
+
+.modal-content {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(17, 24, 39, 0.2);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--hb-border);
+}
+
+.modal-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.alert {
+  border-radius: 10px;
+  font-size: 0.875rem;
+}

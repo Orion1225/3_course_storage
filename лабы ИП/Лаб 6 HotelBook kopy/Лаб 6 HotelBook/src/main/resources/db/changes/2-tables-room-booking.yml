@@ -1,0 +1,99 @@
+databaseChangeLog:
+    - changeSet:
+          id: create-tables-room-booking
+          author: user
+          changes:
+              - createTable:
+                    tableName: room
+                    columns:
+                        - column:
+                              name: id
+                              type: bigint
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                                  primaryKeyName: pk_room
+                        - column:
+                              name: hotel_id
+                              type: bigint
+                              constraints:
+                                  nullable: false
+                                  foreignKeyName: fk_room_hotel
+                                  references: hotel(id)
+                        - column:
+                              name: type
+                              type: varchar(100)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: capacity
+                              type: integer
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: price
+                              type: double
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: available
+                              type: boolean
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: available_count
+                              type: integer
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: image
+                              type: varchar(500)
+              - createTable:
+                    tableName: booking
+                    columns:
+                        - column:
+                              name: id
+                              type: bigint
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                                  primaryKeyName: pk_booking
+                        - column:
+                              name: user_id
+                              type: bigint
+                              constraints:
+                                  nullable: false
+                                  foreignKeyName: fk_booking_user
+                                  references: users(id)
+                        - column:
+                              name: room_id
+                              type: bigint
+                              constraints:
+                                  nullable: false
+                                  foreignKeyName: fk_booking_room
+                                  references: room(id)
+                        - column:
+                              name: check_in
+                              type: date
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: check_out
+                              type: date
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: guests
+                              type: integer
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: total_price
+                              type: double
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: status
+                              type: varchar(50)
+                              constraints:
+                                  nullable: false

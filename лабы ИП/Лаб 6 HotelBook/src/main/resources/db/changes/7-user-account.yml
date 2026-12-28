@@ -1,0 +1,22 @@
+databaseChangeLog:
+    - changeSet:
+          id: add-users-account
+          author: user
+          changes:
+              - addColumn:
+                    tableName: users
+                    columns:
+                        - column:
+                              name: account_id
+                              type: bigint
+                              constraints:
+                                  nullable: true
+                                  unique: true
+                                  uniqueConstraintName: uq_users_account
+              - addForeignKeyConstraint:
+                    baseTableName: users
+                    baseColumnNames: account_id
+                    constraintName: fk_users_account
+                    referencedTableName: sec_users
+                    referencedColumnNames: id
+                    onDelete: SET NULL

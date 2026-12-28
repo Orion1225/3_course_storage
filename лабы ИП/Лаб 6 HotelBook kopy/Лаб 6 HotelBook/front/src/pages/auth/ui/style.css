@@ -1,0 +1,41 @@
+.login-form-container {
+  min-height: 100vh;
+  padding: 24px 0;
+  background-color: var(--hb-bg);
+}
+
+.login-form {
+  max-width: 440px;
+  padding: 32px 32px 28px !important;
+  background: #fff;
+  border: 1px solid var(--hb-border);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: var(--hb-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.auth-brand .hb-logo {
+  width: 34px;
+  height: 34px;
+  font-size: 1.0625rem;
+}
+
+.login-form .btn-primary {
+  margin-top: 8px;
+  min-height: 44px;
+}
+
+.login-form .text-center.mt-3 {
+  color: var(--hb-muted);
+  font-size: 0.875rem;
+}

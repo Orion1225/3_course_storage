@@ -1,0 +1,116 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.liquibase:liquibase-core:5.0.3"
+    }
+}
+
+plugins {
+    id "java"
+    id "org.springframework.boot" version "4.1.1"
+    id "io.spring.dependency-management" version "1.1.7"
+    id "org.liquibase.gradle" version "3.1.0" apply false
+}
+
+group = "ru.ulstu.is"
+version = "0.0.1-SNAPSHOT"
+description = "My demo server app"
+def targetJDK = JavaVersion.VERSION_21
+
+// Профили приложения: по умолчанию dev, для prod используется ключ -Pprod
+ext {
+    springProfiles = []
+    springProfiles.add("dev")
+    if (project.hasProperty("prod")) {
+        springProfiles.remove("dev")
+        springProfiles.add("prod")
+    }
+    // Профиль s3: файлы хранятся в S3-совместимом хранилище (-Ps3), иначе - на диске
+    if (project.hasProperty("s3")) {
+        springProfiles.add("s3")
+    }
+}
+
+defaultTasks "bootRun"
+
+jar {
+    enabled = false
+}
+
+bootJar {
+    archiveFileName = String.format("%s-%s.jar", rootProject.name, version)
+}
+
+// Передаём выбранные профили и дополнительные аргументы (-Pargs="--populate=1000") приложению
+bootRun {
+    def currentProfiles = springProfiles.join(",")
+    println("Current profiles: " + currentProfiles)
+    def currentArgs = ["--spring.profiles.active=" + currentProfiles]
+    if (project.hasProperty("args")) {
+        currentArgs.addAll(project.args.split(","))
+    }
+    args currentArgs
+}
+
+def currentVersion = System.getProperty("java.specification.version")
+assert System.properties["java.specification.version"] in ["21", "23", "25"] :
+    "Java 21, 23, 25 version required. Current version: ${currentVersion}"
+tasks.withType(JavaCompile).configureEach {
+    options.release.set(Integer.parseInt(targetJDK.majorVersion))
+}
+
+repositories {
+    mavenCentral()
+}
+
+ext {
+    springdocVersion = "3.1.0"
+    h2Version = "2.5.252"
+    postgresVersion = "42.7.14"
+    tikaVersion = "3.3.1"
+    springCloudAwsVersion = "4.1.1"
+}
+
+// Задачи для работы с миграциями (liquibase) доступны только в профиле dev
+if (springProfiles.contains("dev")) {
+    apply from: "build.migrations.gradle"
+}
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-webmvc"
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
+
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-liquibase"
+
+    // Безопасность: Spring Security и проверка JWT-токенов
+    implementation "org.springframework.boot:spring-boot-starter-security"
+    implementation "org.springframework.boot:spring-boot-starter-oauth2-resource-server"
+
+    // Файлы: клиент S3 (подключается профилем s3) и определение типа файла по содержимому
+    implementation "io.awspring.cloud:spring-cloud-aws-starter-s3:${springCloudAwsVersion}"
+    implementation "org.apache.tika:tika-core:${tikaVersion}"
+
+    // Разные зависимости для разных профилей
+    if (project.hasProperty("prod")) {
+        runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+    } else {
+        runtimeOnly "org.postgresql:postgresql:${postgresVersion}"
+        runtimeOnly "com.h2database:h2:${h2Version}"
+        runtimeOnly "org.springframework.boot:spring-boot-h2console"
+    }
+
+    testImplementation "org.springframework.boot:spring-boot-starter-webmvc-test"
+    testImplementation "org.mockito:mockito-core"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    testImplementation "org.springframework.boot:spring-boot-starter-validation"
+}
+
+tasks.named("test") {
+    useJUnitPlatform()
+    // Тесты не обращаются к S3: профиль s3 в них не включается
+    def currentProfiles = springProfiles.findAll { it != "s3" }.join(",")
+    systemProperty "spring.profiles.active", currentProfiles
+}

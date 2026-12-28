@@ -1,0 +1,7 @@
+# Тесты, профиль dev: H2 в памяти
+spring:
+    datasource:
+        url: jdbc:h2:mem:testdb
+        username: sa
+        password: sa
+        driver-class-name: org.h2.Driver

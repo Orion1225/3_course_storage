@@ -1,0 +1,85 @@
+package ru.ulstu.is.server.service;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import ru.ulstu.is.server.api.room.RoomRq;
+import ru.ulstu.is.server.api.room.RoomRs;
+import ru.ulstu.is.server.entity.HotelEntity;
+import ru.ulstu.is.server.entity.RoomEntity;
+import ru.ulstu.is.server.error.NotFoundException;
+import ru.ulstu.is.server.repository.RoomRepository;
+
+@Service
+public class RoomService {
+    private final RoomRepository repository;
+    private final HotelService hotelService;
+
+    public RoomService(RoomRepository repository, HotelService hotelService) {
+        this.repository = repository;
+        this.hotelService = hotelService;
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    RoomEntity getEntity(Long id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Room", id));
+    }
+
+    @Transactional(readOnly = true)
+    public List<RoomRs> getAll() {
+        return repository.findAll().stream().map(RoomRs::fromEntity).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public RoomRs get(Long id) {
+        return RoomRs.fromEntity(getEntity(id));
+    }
+
+    @Transactional
+    public RoomRs create(RoomRq dto) {
+        final HotelEntity hotel = hotelService.getEntity(dto.hotelId());
+        final RoomEntity entity = new RoomEntity();
+        fillEntity(entity, dto);
+        entity.setHotel(hotel);
+
+        final RoomEntity saved = repository.save(entity);
+        // id уже назначен — связываем вторую сторону двунаправленной связи
+        hotel.addRoom(saved);
+        return RoomRs.fromEntity(saved);
+    }
+
+    @Transactional
+    public RoomRs update(Long id, RoomRq dto) {
+        final HotelEntity hotel = hotelService.getEntity(dto.hotelId());
+        final RoomEntity entity = getEntity(id);
+        fillEntity(entity, dto);
+
+        if (!entity.getHotel().getId().equals(hotel.getId())) {
+            entity.getHotel().removeRoom(entity);
+            hotel.addRoom(entity);
+        }
+        return RoomRs.fromEntity(repository.save(entity));
+    }
+
+    @Transactional
+    public RoomRs delete(Long id) {
+        final RoomEntity entity = getEntity(id);
+        final RoomRs result = RoomRs.fromEntity(entity);
+        entity.getHotel().removeRoom(entity);
+        repository.delete(entity);
+        return result;
+    }
+
+    private void fillEntity(RoomEntity entity, RoomRq dto) {
+        entity.setType(dto.type());
+        entity.setCapacity(dto.capacity());
+        entity.setPrice(dto.price());
+        entity.setAvailable(dto.available());
+        entity.setAvailableCount(dto.availableCount());
+        entity.setImage(dto.image());
+    }
+}

@@ -1,0 +1,57 @@
+apply plugin: "org.liquibase.gradle"
+
+logger.quiet("Configure migrations generator")
+
+ext {
+    picocliVersion = "4.7.7"
+    liquibaseVersion = "5.0.3"
+}
+
+liquibase {
+    activities {
+        main {
+            changelogFile "db/master.yml"
+            url "jdbc:h2:file:./data"
+            username "sa"
+            password "sa"
+            referenceUrl "hibernate:spring:ru.ulstu.is.server.entity?dialect=org.hibernate.dialect.H2Dialect"
+            logLevel "warn"
+        }
+    }
+}
+
+dependencies {
+    liquibaseRuntime "org.liquibase.ext:liquibase-hibernate7:${liquibaseVersion}"
+    liquibaseRuntime "info.picocli:picocli:${picocliVersion}"
+    liquibaseRuntime sourceSets.main.runtimeClasspath
+}
+
+def applyDynamicChangelog = { Object activity, String prefix ->
+    def timestamp = new Date().format("yyyy-MM-dd-HHmmss")
+    def path = "src/main/resources/db/${prefix}-${timestamp}.yml"
+    activity.changelogFile(path)
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(":generateFull") || taskGraph.hasTask(":generateChangelog")) {
+        liquibase.activities.main { activity ->
+            applyDynamicChangelog(activity, "generated-full")
+        }
+    } else if (taskGraph.hasTask(":generateDiff") || taskGraph.hasTask(":diffChangelog")) {
+        liquibase.activities.main { activity ->
+            applyDynamicChangelog(activity, "generated-diff")
+        }
+    }
+}
+
+tasks.register("generateFull") {
+    group = "migrations"
+    description = "Generate changelog from existing database"
+    dependsOn tasks.named("generateChangelog")
+}
+
+tasks.register("generateDiff") {
+    group = "migrations"
+    description = "Generate diff between DB and JPA entities"
+    dependsOn tasks.named("diffChangelog")
+}

@@ -1,0 +1,42 @@
+databaseChangeLog:
+    - changeSet:
+          id: sequence-sec-users
+          author: user
+          changes:
+              - createSequence:
+                    sequenceName: sec_users_seq
+                    startValue: 1
+                    incrementBy: 50
+                    minValue: 1
+                    cycle: false
+                    dataType: bigint
+    - changeSet:
+          id: table-sec-users
+          author: user
+          changes:
+              - createTable:
+                    tableName: sec_users
+                    columns:
+                        - column:
+                              name: id
+                              type: bigint
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                                  primaryKeyName: pk_sec_users
+                        - column:
+                              name: login
+                              type: varchar(20)
+                              constraints:
+                                  nullable: false
+                                  unique: true
+                        - column:
+                              name: password
+                              type: varchar(100)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: role
+                              type: varchar(20)
+                              constraints:
+                                  nullable: false

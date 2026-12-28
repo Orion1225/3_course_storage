@@ -1,0 +1,23 @@
+# Профиль prod: СУБД PostgreSQL (docker-compose-db.yml)
+spring:
+    datasource:
+        url: jdbc:postgresql://127.0.0.1:5432/hotelbook
+        username: postgres
+        password: ir74bi45
+        driver-class-name: org.postgresql.Driver
+
+app:
+    seed-data: false
+    # Для учебного проекта демонстрационные пользователи создаются и в prod
+    seed-accounts: true
+
+# Available levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL, OFF
+logging:
+    level:
+        ru.ulstu.is.server.*: INFO
+
+springdoc:
+    api-docs:
+        enabled: false
+    swagger-ui:
+        enabled: false

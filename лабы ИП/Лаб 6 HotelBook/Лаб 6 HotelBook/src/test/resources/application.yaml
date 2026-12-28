@@ -1,0 +1,24 @@
+# Общие настройки тестов; параметры БД - в application-dev.yaml / application-prod.yaml
+spring:
+    main:
+        banner-mode: off
+    profiles:
+        default: dev
+    jpa:
+        open-in-view: false
+        hibernate:
+            ddl-auto: create-drop
+    liquibase:
+        enabled: false
+
+app:
+    seed-data: false
+
+# Available levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL, OFF
+logging:
+    level:
+        ru.ulstu.is.server.*: DEBUG
+
+# Файлы в тестах сохраняются в каталог на диске
+storage:
+    path: build/tmp/test-files

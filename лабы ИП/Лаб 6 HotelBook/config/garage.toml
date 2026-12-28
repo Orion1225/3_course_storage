@@ -1,0 +1,27 @@
+# Настройки Garage (S3-совместимое хранилище) для docker-compose-s3.yml.
+# Для своего окружения замените секреты: rpc_secret - `openssl rand -hex 32`,
+# admin_token и metrics_token - `openssl rand -base64 32`.
+metadata_dir = "/var/lib/garage/meta"
+data_dir = "/var/lib/garage/data"
+db_engine = "sqlite"
+
+replication_factor = 1
+
+rpc_bind_addr = "[::]:3901"
+rpc_public_addr = "127.0.0.1:3901"
+rpc_secret = "c1f3a7d95b2e8046a9d3c7e1f5b8024d6a9c3e7f1b5d8204a6c9e3f7b1d5a802"
+
+[s3_api]
+s3_region = "garage"
+api_bind_addr = "[::]:3900"
+root_domain = ".s3.garage.localhost"
+
+[s3_web]
+bind_addr = "[::]:3902"
+root_domain = ".web.garage.localhost"
+index = "index.html"
+
+[admin]
+api_bind_addr = "[::]:3903"
+admin_token = "q7Hn2VtLw0RkYxP5eBzA3cUj9sGdF1mOiNa8Xv4KbT0="
+metrics_token = "Zr6WjE1uQy9HcMd3SgPl7VtN0aXb5KfAo2Ci8TnBv4s="

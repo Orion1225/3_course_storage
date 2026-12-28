@@ -1,0 +1,20 @@
+.toast-toggle.dropdown-toggle::after {
+    display: none;
+}
+
+.toast-menu {
+    width: 250px;
+    max-height: 400px;
+    overflow-y: scroll;
+    z-index: 2000;
+}
+
+.toast-menu-item {
+    font-size: 0.8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toast-menu-item:hover {
+    text-decoration: underline;
+}

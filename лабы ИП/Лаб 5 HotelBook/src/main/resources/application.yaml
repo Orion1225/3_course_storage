@@ -1,0 +1,47 @@
+spring:
+    main:
+        banner-mode: off
+    application:
+        name: demo-server
+    profiles:
+        default: dev
+    jpa:
+        open-in-view: false
+        hibernate:
+            # Схему создаёт Liquibase, Hibernate только проверяет соответствие сущностей
+            ddl-auto: validate
+        properties:
+            hibernate:
+                format-sql: true
+                jdbc:
+                    batch_size: 50
+                order_inserts: true
+        show-sql: false
+    liquibase:
+        enabled: true
+        drop-first: false
+        change-log: classpath:db/master.yml
+
+# Заполнение БД начальными данными при запуске приложения (настраивается в профилях)
+app:
+    seed-data: false
+    # Создание демонстрационных пользователей (admin, user, ivan) при запуске
+    seed-accounts: false
+
+# Настройки JWT: срок жизни access-токена (для демонстрации обновления токена можно поставить 5s)
+jwt:
+    issuer: http://hotelbook.local/
+    access-ttl: 5m
+    refresh-ttl: 14d
+
+# Available levels: TRACE, DEBUG, INFO, WARN, ERROR, FATAL, OFF
+logging:
+    level:
+        ru.ulstu.is.server.*: DEBUG
+
+springdoc:
+    open-api:
+        info:
+            title: Demo Server API
+            description: Demo Server API Description
+            version: 1.0.0

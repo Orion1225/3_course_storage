@@ -1,0 +1,26 @@
+databaseChangeLog:
+    - changeSet:
+          id: add-booking-account
+          author: user
+          changes:
+              - addColumn:
+                    tableName: booking
+                    columns:
+                        - column:
+                              name: account_id
+                              type: bigint
+                              constraints:
+                                  nullable: true
+              - addForeignKeyConstraint:
+                    baseTableName: booking
+                    baseColumnNames: account_id
+                    constraintName: fk_booking_account
+                    referencedTableName: sec_users
+                    referencedColumnNames: id
+                    onDelete: SET NULL
+              - createIndex:
+                    tableName: booking
+                    indexName: idx_booking_account
+                    columns:
+                        - column:
+                              name: account_id

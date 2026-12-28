@@ -1,0 +1,27 @@
+databaseChangeLog:
+    - changeSet:
+          id: create-indexes
+          author: user
+          changes:
+              - createIndex:
+                    tableName: room
+                    indexName: idx_room_hotel
+                    columns:
+                        - column:
+                              name: hotel_id
+              - createIndex:
+                    tableName: booking
+                    indexName: idx_booking_user
+                    columns:
+                        - column:
+                              name: user_id
+              - createIndex:
+                    tableName: booking
+                    indexName: idx_booking_room_dates
+                    columns:
+                        - column:
+                              name: room_id
+                        - column:
+                              name: check_in
+                        - column:
+                              name: check_out
